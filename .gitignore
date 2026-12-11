@@ -5,3 +5,4 @@ node_modules/
 dist/
 .lotus-git/
 *.bundle
+.DS_Store
