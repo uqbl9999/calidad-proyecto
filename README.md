@@ -40,7 +40,7 @@ En Windows, el equivalente de `source .venv/bin/activate` en PowerShell es `.ven
 
 `db-upgrade` aplica los archivos SQL pendientes en orden y registra cada versión en `schema_migrations`. PostgreSQL ejecuta el lote en una transacción y coordina ejecuciones simultáneas con un bloqueo. Para cambiar el esquema, agrega un archivo con el siguiente prefijo numérico y vuelve a ejecutar el comando. Las versiones aplicadas se conservan como historial.
 
-`seed` carga los nueve CSV en una transacción y registra la importación completada. Las ejecuciones posteriores informan que el dataset ya está cargado y preservan las ediciones del CRUD.
+`seed` carga los nueve CSV en una transacción y registra la importación completada. Interpreta las fechas de nacimiento de clientes en formato ISO o día/mes/año y envía fechas tipadas a PostgreSQL. Las ejecuciones posteriores informan que el dataset ya está cargado y preservan las ediciones del CRUD.
 
 ## Demostración
 

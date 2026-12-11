@@ -1,7 +1,8 @@
 """Carga inicial transaccional desde los nueve CSV de Lotus Retail."""
 import csv
-from pathlib import Path
+from datetime import date, datetime
 from decimal import Decimal
+from pathlib import Path
 
 from .data import Repository
 
@@ -29,6 +30,11 @@ def load(db, dataset=DATASET):
                 value = int(value)
             elif kind == "number":
                 value = Decimal(value)
+            elif kind == "date":
+                if resource == "clientes" and name == "birth_date" and "/" in value:
+                    value = datetime.strptime(value, "%d/%m/%Y").date()
+                else:
+                    value = date.fromisoformat(value)
             converted[name] = value
         Repository(db, resource).insert(converted)
 

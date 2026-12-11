@@ -1,10 +1,11 @@
+from contextlib import nullcontext
 from datetime import date
 from decimal import Decimal
 import unittest
 from unittest.mock import Mock
 
 from backend.data import Repository
-from backend.seed import rows, DATASET
+from backend.seed import DATASET, load, rows
 
 
 class RepositoryTests(unittest.TestCase):
@@ -50,3 +51,15 @@ class RepositoryTests(unittest.TestCase):
         self.assertEqual(customer["customer_id"], "CUS01518")
         self.assertTrue(customer["phone"].startswith("0"))
         self.assertTrue(any(record["employee_id"] == "" for record in rows(DATASET, "fact_orders_2024")))
+
+    def test_seed_imports_both_birth_date_formats_as_dates(self):
+        self.db.transaction.return_value = nullcontext()
+        self.db.execute.return_value.fetchone.return_value = None
+        self.assertTrue(load(self.db))
+        customer_birth_dates = [
+            call.args[1][3] for call in self.db.execute.call_args_list
+            if call.args[0].startswith("INSERT INTO clientes ")
+        ]
+        self.assertEqual(len(customer_birth_dates), 3000)
+        self.assertTrue(all(type(value) is date for value in customer_birth_dates))
+        self.assertIn(date(1989, 8, 17), customer_birth_dates)
