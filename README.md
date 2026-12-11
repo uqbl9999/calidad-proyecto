@@ -43,3 +43,11 @@ En Windows, el equivalente de `source .venv/bin/activate` en PowerShell es `.ven
 ## Demostración
 
 En el panel, abre **Ciudades**, crea un registro con un ID entero libre y un nombre nuevo, búscalo, edítalo y elimínalo. En **Devoluciones** se muestra el vínculo con pedidos. En **Detalles de pedido** se muestran los importes calculados. Swagger permite probar las mismas operaciones sobre las doce entidades.
+
+## Repositorio local
+
+El archivo `lotus-retail.bundle` transporta el historial de la rama `main`. Para crear una copia de trabajo estándar con el historial:
+
+```bash
+git clone -b main lotus-retail.bundle lotus-retail
+```
