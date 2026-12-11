@@ -14,7 +14,9 @@ Panel académico de gestión de ventas minoristas. Incluye el dataset original, 
 
 Requiere Python 3.10 o posterior, Node.js 20.19+ o 22.12+ y PostgreSQL. Con Docker Compose, el servicio PostgreSQL 17 usa el puerto local 5434 y mantiene sus datos en un volumen.
 
-Desde la raíz del proyecto, en macOS o Linux:
+En macOS o Linux, abre Docker Desktop y ejecuta `./iniciar.sh` desde la raíz del proyecto. Mantén esa terminal abierta mientras uses el panel.
+
+Si prefieres ejecutar los pasos por separado:
 
 ```bash
 docker compose up -d --wait
@@ -25,14 +27,14 @@ python -m flask --app backend.app db-upgrade
 python -m flask --app backend.app seed
 npm --prefix frontend ci
 npm --prefix frontend run build
-python -m flask --app backend.app run
+python -m flask --app backend.app run --port 5050
 ```
 
 En Windows, el equivalente de `source .venv/bin/activate` en PowerShell es `.venv\Scripts\Activate.ps1`. Para usar una instancia propia, configura `DATABASE_URL` con un DSN de PostgreSQL antes de ejecutar los comandos Flask. La configuración local de Compose se resuelve a `postgresql://lotus:lotus@127.0.0.1:5434/lotus`.
 
-- Panel en [localhost:5000](http://127.0.0.1:5000/).
-- Swagger UI en [localhost:5000/docs](http://127.0.0.1:5000/docs). Los archivos de Swagger UI se cargan desde jsDelivr. La especificación JSON se sirve en [localhost:5000/openapi.json](http://127.0.0.1:5000/openapi.json).
-- Para editar React con recarga automática, conserva Flask en el puerto 5000 y ejecuta `npm --prefix frontend run dev`.
+- Panel en [localhost:5050](http://127.0.0.1:5050/).
+- Swagger UI en [localhost:5050/docs](http://127.0.0.1:5050/docs). Los archivos de Swagger UI se cargan desde jsDelivr. La especificación JSON se sirve en [localhost:5050/openapi.json](http://127.0.0.1:5050/openapi.json).
+- Para editar React con recarga automática, conserva Flask en el puerto 5050 y ejecuta `npm --prefix frontend run dev`.
 
 ## Migraciones y carga
 
