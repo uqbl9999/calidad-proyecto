@@ -1,4 +1,6 @@
-# 3. Diseño de pruebas de negocio y datos
+# Entregable 3 — Pruebas de negocio y datos
+
+Las pruebas verifican la validación de entradas, los accesos a datos y el contrato HTTP de Lotus Retail. Se implementaron con `unittest` y se ejecutan desde la raíz del proyecto.
 
 Se aplican particiones de equivalencia para entradas válidas, inválidas y opcionales, y valores de frontera para cantidades, porcentajes y paginación. Cada prueba sigue el patrón preparar, ejecutar y verificar. Las unitarias de negocio sustituyen el repositorio. Las unitarias de datos sustituyen el controlador para observar SQL y parámetros. La integración emplea PostgreSQL y crea un esquema temporal por ejecución.
 
@@ -18,6 +20,7 @@ Se aplican particiones de equivalencia para entradas válidas, inválidas y opci
 | Datos | INSERT con texto `O'Higgins`, UPDATE sobre ID 70 | Valores separados del SQL e identificador parametrizado. |
 | Datos | Pedido con fecha y total PostgreSQL de tipo `NUMERIC` | Lectura desde la vista, fecha ISO y número JSON. |
 | Datos | Borrado de un ID inexistente | Cero filas afectadas. |
+| Datos | Dataset de 3,000 clientes con fechas ISO y día/mes/año, incluida `17/08/1989` | Ambos formatos se convierten a fechas antes de insertar. |
 | Datos | CSV con teléfono que comienza en cero y empleado vacío | Se conservan cadena y campo vacío durante la lectura inicial. |
 | Datos e integración | Migrar y cargar dos veces | Dos versiones aplicadas en la primera pasada, cero versiones pendientes después y conteos esperados de las doce entidades. |
 | Datos e integración | Crear, consultar, editar y borrar un registro de cada entidad | HTTP 201, 200, 200, 204 y luego 404. |
@@ -45,6 +48,6 @@ En PowerShell, configura primero `$env:TEST_DATABASE_URL = "postgresql://lotus:l
 
 ## Resultado de la verificación de entrega
 
-- Pasaron las 20 pruebas unitarias y de contrato. El build de producción de React también finalizó correctamente.
-- Quedaron pendientes las 3 pruebas de integración. El entorno de trabajo bloqueó el acceso al socket de PostgreSQL y al de Docker, y un servidor PostgreSQL temporal no pudo inicializar la memoria compartida.
+- Pasaron 21 pruebas unitarias y de contrato. El build de producción de React también finalizó correctamente.
+- Las 3 pruebas automatizadas de integración quedaron pendientes en este entorno por falta de acceso a PostgreSQL. En el arranque local se confirmó que las dos migraciones se aplicaron.
 - El listado, la apertura del formulario de edición y el flujo de borrado del panel se verificaron con respuestas de API simuladas.

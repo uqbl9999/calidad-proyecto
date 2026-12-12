@@ -7,7 +7,7 @@ Panel académico de gestión de ventas minoristas. Incluye el dataset original, 
 | Entrega | Material |
 |---|---|
 | 1 · Dataset y arquitectura | [Procedencia](semana5_entregable1/01-dataset-y-procedencia.md), [modelo relacional](semana5_entregable1/03-modelo-relacional.md), [diccionario](semana5_entregable1/04-diccionario-de-datos.md) y [arquitectura](semana5_entregable1/06-arquitectura.md). |
-| 2 · Implementación | [Backend Flask](backend/), [frontend React](frontend/) y [migraciones SQL](backend/migrations/). |
+| 2 · Implementación | [CRUD, Swagger y migraciones](semana5_entregable2/01-implementacion.md). |
 | 3 · Pruebas | [Diseño, ejecución y resultados](semana5_entregable3/01-plan-de-pruebas.md). |
 
 ## Cómo ejecutar
